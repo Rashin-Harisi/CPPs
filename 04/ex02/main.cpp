@@ -1,56 +1,71 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.cpp                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rabdolho <rabdolho@student.42vienna.com    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/10 16:48:06 by rabdolho          #+#    #+#             */
-/*   Updated: 2026/11/10 18:51:59 by rabdolho         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "Animal.hpp"
 #include "Cat.hpp"
 #include "Dog.hpp"
+#include <iostream>
+
+void hearAnimal(const Animal &animal)
+{
+    animal.makeSound();
+}
 
 int main()
 {
+    // Uncomment ONE line at a time.
+    // Each must produce a compilation error.
+    //
+    // Animal animal;
+    // Animal *animal = new Animal();
 
+    std::cout << "\n========== CONCRETE CLASSES ==========\n";
     {
-        Dog original;
-    
-        original.setIdea(0, "Find a bone");
-        std::cout << "original : " << original.getIdea(0) << std::endl;
-    
-        std::cout << "Copy operator= \n";
-        Dog copied(original);
-        std::cout << "copied : " << copied.getIdea(0) << std::endl;
-        copied.setIdea(0, "Take a nap");
-        std::cout << "copied : " << copied.getIdea(0) << std::endl;
- 
-        std::cout << "Copy \n";
-        Dog assigned;
-        assigned = original;
-        std::cout << "original : " << original.getIdea(0) << std::endl;
-        std::cout << "assigned : " << assigned.getIdea(0) << std::endl;
+        Dog dog;
+        Cat cat;
+
+        dog.makeSound();
+        cat.makeSound();
+
+        std::cout << "\nThrough Animal references:\n";
+        hearAnimal(dog);
+        hearAnimal(cat);
     }
-    
+
+    std::cout << "\n========== BASE POINTERS ==========\n";
     {
-        Animal* animals[10];
-        for (int i = 0; i < 5; i++)
+        const Animal *dog = new Dog();
+        const Animal *cat = new Cat();
+
+        std::cout << dog->getType() << '\n';
+        std::cout << cat->getType() << '\n';
+
+        dog->makeSound();
+        cat->makeSound();
+
+        std::cout << "\nDeleting through Animal pointers:\n";
+        delete dog;
+        delete cat;
+    }
+
+    std::cout << "\n========== ANIMAL ARRAY ==========\n";
+    {
+        Animal *animals[10];
+
+        for (int i = 0; i < 5; ++i)
             animals[i] = new Dog();
-        for (int i = 5; i < 10; i++)
+
+        for (int i = 5; i < 10; ++i)
             animals[i] = new Cat();
 
-        for (int i = 0; i < 10 ; i++)
-        {
+        std::cout << "\nExpected: five dog sounds, then five cat sounds\n";
+
+        for (int i = 0; i < 10; ++i)
             animals[i]->makeSound();
-        }
-        for (int i = 0; i < 10 ; i++)
-        {
+
+        std::cout << "\nDeleting all animals:\n";
+
+        for (int i = 0; i < 10; ++i)
             delete animals[i];
-        }
     }
-    return (0);
+
+    std::cout << "\n========== TESTS FINISHED ==========\n";
+    return 0;
 }

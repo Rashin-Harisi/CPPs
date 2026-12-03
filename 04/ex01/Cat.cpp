@@ -6,7 +6,7 @@
 /*   By: rabdolho <rabdolho@student.42vienna.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 16:46:14 by rabdolho          #+#    #+#             */
-/*   Updated: 2026/11/10 18:30:32 by rabdolho         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:54:11 by rabdolho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,8 @@ Cat::Cat() : Animal("Cat") , brain(new Brain())
     std::cout << "Constructor from Cat is called" << std::endl;
 }
 
-Cat::Cat(const Cat &other) : Animal(other)
+Cat::Cat(const Cat &other) : Animal(other), brain(new Brain(*other.brain))
 {
-    *this = other;
     std::cout << "Copy from Cat is called" << std::endl;
 }
 
@@ -28,6 +27,7 @@ Cat &Cat::operator=(const Cat &other)
     if (this != &other)
     {
         Animal::operator=(other);
+        *brain = *other.brain;
     }
     std::cout << "Copy operator from Cat is called" << std::endl;
     return *this;
