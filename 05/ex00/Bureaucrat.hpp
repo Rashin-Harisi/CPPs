@@ -38,6 +38,8 @@ private:
     
 };
 
+std::ostream &operator<<(std::ostream &out, const Bureaucrat &p);
+
 #endif // BUREAUCRAT_HPP
 
 

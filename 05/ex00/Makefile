@@ -7,6 +7,7 @@ RESET   = \033[0m
 NAME = program
 
 MANDATORY_SRC = main.cpp \
+				Bureaucrat.cpp
 
 MANDATORY_OBJ = $(MANDATORY_SRC:.cpp=.o)
 
