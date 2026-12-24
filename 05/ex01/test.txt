@@ -1,0 +1,119 @@
+=====Sign ability=====
+John signed First
+Expected to be signed
+Form Information: 
+Name: First
+Sigend: 1
+Grade Signe: 70
+Grade Execute: 20
+
+David signed Second
+Expected to be signed
+Form Information: 
+Name: Second
+Sigend: 1
+Grade Signe: 70
+Grade Execute: 20
+
+John couldn't sign third because Grade is too low!
+Expected to not be signed
+Form Information: 
+Name: third
+Sigend: 0
+Grade Signe: 70
+Grade Execute: 20
+
+=====Directly sign=====
+Expected GradeTooLowException
+Grade is too low!
+=====Create Valid and Invalid Form=====
+Expected to created
+Form Information: 
+Name: Test1
+Sigend: 0
+Grade Signe: 150
+Grade Execute: 150
+
+Expected to created
+Form Information: 
+Name: Test2
+Sigend: 0
+Grade Signe: 149
+Grade Execute: 149
+
+Expected to created
+Form Information: 
+Name: Test3
+Sigend: 0
+Grade Signe: 2
+Grade Execute: 2
+
+Expected to created
+Form Information: 
+Name: Test4
+Sigend: 0
+Grade Signe: 1
+Grade Execute: 1
+
+Grade is too high!
+Grade is too low!
+Grade is too low!
+Grade is too low!
+Grade is too high!
+Grade is too high!
+=====Copy and Copy assignment=====
+Tester signed Test1
+Form Information: 
+Name: Test1
+Sigend: 1
+Grade Signe: 20
+Grade Execute: 30
+
+---------------
+Form Information: 
+Name: Default
+Sigend: 0
+Grade Signe: 150
+Grade Execute: 150
+
+----------------
+Form Information: 
+Name: Default
+Sigend: 1
+Grade Signe: 150
+Grade Execute: 150
+
+----------------
+Form Information: 
+Name: Test1
+Sigend: 1
+Grade Signe: 20
+Grade Execute: 30
+
+----------------
+befor copy: 
+Form Information: 
+Name: Test4
+Sigend: 1
+Grade Signe: 20
+Grade Execute: 50
+
+Form Information: 
+Name: Test5
+Sigend: 0
+Grade Signe: 40
+Grade Execute: 60
+
+After copy and expected to see signed form5: 
+Form Information: 
+Name: Test4
+Sigend: 1
+Grade Signe: 20
+Grade Execute: 50
+
+Form Information: 
+Name: Test5
+Sigend: 1
+Grade Signe: 40
+Grade Execute: 60
+
