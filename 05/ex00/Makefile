@@ -20,12 +20,13 @@ $(NAME): $(MANDATORY_OBJ)
 	@$(CXX) $(CXXFLAGS) $(MANDATORY_OBJ) -o $(NAME)
 	@printf "$(GREEN)Program is built.$(RESET)\n"
 
-%.o: %.cpp
-	@$(CXX) $(CXXFLAGS) -c $< -o $@
+DEP = $(MANDATORY_OBJ:.o=.d)
 
+%.o: %.cpp
+	@$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
 clean:
 	@printf "$(RED)Removing object files... $(RESET)\n"
-	@rm -f $(MANDATORY_OBJ)
+	@rm -f $(MANDATORY_OBJ) $(DEP)
 
 fclean: clean
 	@printf "$(MAGENTA)Removing $(NAME)...$(RESET)\n"
@@ -35,3 +36,4 @@ re: fclean
 	@$(MAKE) all
 
 .PHONY: all clean fclean re
+-include $(DEP)
